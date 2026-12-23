@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provincial Government of Basilan · Lumah Raayat Basilan</title>
+  <meta name="description" content="Official website concept for the Provincial Government of Basilan: programs, services, public notices and transparency documents for every Basileño.">
+  <meta name="theme-color" content="#04110B">
+  <link rel="icon" href="img/seal.png">
+  <script>(function(d){d.classList.replace('no-js','js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion','hero-wait');setTimeout(function(){d.classList.remove('hero-wait');},4500);}}catch(e){}})(document.documentElement);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Unbounded:wght@200;300;500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=12">
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- Fixed WebGL terrain (decorative) -->
+  <div class="terrain" aria-hidden="true">
+    <div class="terrain__fallback"></div>
+    <canvas id="terrain"></canvas>
+    <div class="terrain__vignette"></div>
+    <div id="waypoints" class="waypoints"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#main" aria-label="Provincial Government of Basilan, back to top">
+      <img src="img/seal.png" width="512" height="498" alt="Seal of the Province of Basilan">
+      <span class="brand__text"><small>Republic of the Philippines</small><strong>Provincial Government of Basilan</strong></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#capitol">Capitol</a></li>
+        <li><a href="#leaders">Leaders</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a class="nav__eserv" href="e-services/index.html">e&#8209;Services</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="sound" type="button" aria-pressed="false" hidden>
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound__label">Sound <b>off</b></span>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-btn__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="menu-btn__label">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO · weave (from concept 03) ================= -->
+    <section class="hero" id="top" data-shot="hero" data-hud="Basilan · top view" aria-labelledby="hero-title">
+      <div class="hero__stage" id="heroStage">
+        <div class="hero__veil" aria-hidden="true"></div>
+        <canvas class="hero__canvas" id="weave" aria-hidden="true"></canvas>
+        <div class="hero__fallback" aria-hidden="true"></div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__content" id="heroContent">
+          <p class="hero__eyebrow"><span>Republic of the Philippines</span><span class="sep" aria-hidden="true"></span><span>BARMM</span></p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="ln"><span>Provincial</span></span>
+            <span class="ln"><span>Government</span></span>
+            <span class="ln"><span>of Basilan</span></span>
+          </h1>
+          <p class="hero__tag"><span class="hero__tag-w">Lumah Raayat Basilan</span></p>
+          <p class="hero__coords">6°39′ N · 122°08′ E <span>Lamitan City, the capital (approx.)</span></p>
+        </div>
+        <div class="hero__meta">
+          <p class="hero__label"><span class="sw" aria-hidden="true"></span>Pattern inspired by Yakan weaving</p>
+          <a class="hero__scroll" href="#island"><span>Scroll</span><i aria-hidden="true"></i></a>
+          <p class="hero__hint" aria-hidden="true">Move to bend the threads · tap to ripple</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE ISLAND · 12 LGUs (from concept 01's hero) ================= -->
+    <section id="island" class="island" data-shot="island" data-hud="Basilan · the island province" aria-labelledby="island-title">
+      <div class="island__stage">
+        <div class="island__title">
+          <p class="rule"><span>01</span><span>The island province</span></p>
+          <h2 id="island-title" class="display"><span class="line">The island</span> <span class="line">province ·</span> <span class="line keepcase">12 LGUs</span></h2>
+          <p class="island__lede">Eleven municipalities and the component city of Lamitan, the capital, on an island at the northern end of the Sulu Archipelago, south of the Zamboanga Peninsula across the Basilan Strait.</p>
+          <p class="island__hint">Select a point, a name or a landmark to visit it on the map</p>
+          <div class="marks" id="marks" role="group" aria-label="Landmarks on the map"></div>
+        </div>
+
+        <aside class="bases" aria-labelledby="bases-title">
+          <h3 id="bases-title" class="bases__title"><span>Under the Province</span><span class="keepcase">12 LGUs</span></h3>
+          <ol class="bases__list">
+            <li><a href="https://basilan.gov.ph/municipalities/lamitan-city" data-lgu="lamitan-city"><span class="n">01</span><span class="nm">Lamitan City</span><span class="t">Capital</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/akbar" data-lgu="akbar"><span class="n">02</span><span class="nm">Akbar</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/al-barka" data-lgu="al-barka"><span class="n">03</span><span class="nm">Al-Barka</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/hadji-mohammad-ajul" data-lgu="hadji-mohammad-ajul"><span class="n">04</span><span class="nm">Hadji Mohammad Ajul</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/hadji-muhtamad" data-lgu="hadji-muhtamad"><span class="n">05</span><span class="nm">Hadji Muhtamad</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/lantawan" data-lgu="lantawan"><span class="n">06</span><span class="nm">Lantawan</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/maluso" data-lgu="maluso"><span class="n">07</span><span class="nm">Maluso</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/sumisip" data-lgu="sumisip"><span class="n">08</span><span class="nm">Sumisip</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/tabuan-lasa" data-lgu="tabuan-lasa"><span class="n">09</span><span class="nm">Tabuan-Lasa</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/tipo-tipo" data-lgu="tipo-tipo"><span class="n">10</span><span class="nm">Tipo-Tipo</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/tuburan" data-lgu="tuburan"><span class="n">11</span><span class="nm">Tuburan</span><span class="t">Mun.</span></a></li>
+            <li><a href="https://basilan.gov.ph/municipalities/ungkaya-pukan" data-lgu="ungkaya-pukan"><span class="n">12</span><span class="nm">Ungkaya Pukan</span><span class="t">Mun.</span></a></li>
+          </ol>
+          <p class="bases__other"><a href="https://basilan.gov.ph/municipalities/isabela-city" data-lgu="isabela-city"><span class="nm">Isabela City</span><span class="t">Region IX</span></a><small>On the island, but a component city of Region IX (Zamboanga Peninsula), not under the Provincial Government.</small></p>
+        </aside>
+
+        <p class="tagline">TWELVE LGUs. ONE ISLAND PROVINCE. EVERY BASILEÑO.</p>
+
+        <div class="island__foot">
+          <p>Republic of the Philippines · BARMM · Province since 1973</p>
+          <p class="map-note">Heights × 8 · Landmarks enlarged · Coastline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPITOL ================= -->
+    <section id="capitol" class="sec sec--right" data-shot="capitol" data-hud="Lamitan City · the Capitol" aria-labelledby="capitol-title">
+      <div class="panel reveal">
+        <p class="rule"><span>02</span><span>Seat of government</span></p>
+        <h2 id="capitol-title" class="h2">Basilan People’s Capitol</h2>
+        <p class="lead">Basilan Government Center, Sta. Clara, Lamitan City. The capital of an island province at the northern end of the Sulu Archipelago, south of the Zamboanga Peninsula across the Basilan Strait.</p>
+        <figure class="capitol-fig">
+          <div class="capitol-fig__frame"><img src="img/capitol-banner.jpg" width="1600" height="834" alt="The Basilan People's Capitol building in Lamitan City, with the words Basilan People's Capitol, Lumah Raayat Basilan" loading="lazy"></div>
+          <figcaption>Basilan People’s Capitol · Lumah Raayat Basilan</figcaption>
+        </figure>
+        <dl class="stats">
+          <div><dt>Province since</dt><dd>1973</dd></div>
+          <div><dt>Municipalities + component city</dt><dd><span data-count="11">11</span> + 1</dd></div>
+          <div><dt>Population (PSA census 2024)</dt><dd data-count="541947" data-format="comma">541,947</dd></div>
+          <div><dt>Region</dt><dd>BARMM</dd></div>
+        </dl>
+        <p class="small">Languages: Yakan, Tausug, Sama, Chavacano, Cebuano, Filipino and English. Main products: rubber, coconut, coffee, fruits, seaweed and fish.</p>
+        <a class="link-arrow" href="https://basilan.gov.ph/about/profile">Provincial profile</a>
+      </div>
+    </section>
+
+    <!-- ================= LEADERS ================= -->
+    <section id="leaders" class="sec sec--leaders" data-shot="leaders" data-hud="Central highlands · orbit" aria-labelledby="leaders-title">
+      <div class="leaders">
+        <p class="rule rule--wide reveal"><span>03</span><span>Faces of the Capitol</span></p>
+        <h2 id="leaders-title" class="visually-hidden">Provincial leadership</h2>
+        <article class="gov">
+          <div class="gov__portrait">
+            <img src="img/governor.jpg" width="1067" height="1600" alt="Governor Mujiv S. Hataman, seated in his office with the provincial seal and flags behind him" loading="lazy">
+          </div>
+          <div class="gov__body panel reveal">
+            <p class="eyebrow">Governor · 2025–2028</p>
+            <h3 class="gov__name">Mujiv S. Hataman</h3>
+            <p class="gov__role">People’s Governor</p>
+            <blockquote class="gov__quote">
+              <p>“Assalamu alaikum and welcome to the official website of the Provincial Government of Basilan. This portal brings our programs, services and public information closer to every Basileño, wherever you are. Together, let us continue building a peaceful, progressive and inclusive Basilan.”</p>
+            </blockquote>
+            <a class="link-arrow" href="https://basilan.gov.ph/government/governor">Office of the Governor</a>
+          </div>
+        </article>
+        <article class="vg panel reveal">
+          <div class="vg__badge"><img src="img/vice-governor.png" width="135" height="168" alt="Vice Governor Jim S. Hataman Salliman" loading="lazy"></div>
+          <div>
+            <p class="eyebrow">Vice Governor · 2025–2028</p>
+            <h3 class="vg__name">Hon. Jim S. Hataman Salliman</h3>
+            <p class="small">Presiding officer of the Sangguniang Panlalawigan. “Welcome to the Office of the Vice Governor. We are committed to fostering transparent legislation…”</p>
+            <a class="link-arrow" href="https://basilan.gov.ph/government/vice-governor">Office of the Vice Governor</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= WORKS ================= -->
+    <section id="works" class="sec sec--works" data-shot="works" data-hud="Across the province · field work" aria-labelledby="works-title">
+      <div class="works">
+        <div class="works__pin">
+        <div class="works__head">
+          <p class="rule rule--wide"><span>04</span><span>Their works, in the field</span></p>
+          <h2 id="works-title" class="h2 h2--xl h2--works">Serbisyo, <em>everywhere</em> on the island.</h2>
+          <p class="small works__credit">Latest updates via the PGB Facebook page. Each card opens the original post.</p>
+        </div>
+        <div class="works__viewport">
+          <ol class="works__track">
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/posts/1634066285423990">
+                <span class="card__img"><img src="img/news/tuloy-serbisyo.jpg" width="720" height="1068" alt="Flag raising ceremony of the Provincial Government of Basilan staff" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-21">21 Dec 2026</time><span>Team Kapitolyo</span></span>
+                <h3 class="card__title">TULOY ANG SERBISYO NG TEAM KAPITOLYO!</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/posts/1634053558758596">
+                <span class="card__img"><img src="img/news/kapayapaan.jpg" width="1080" height="720" alt="Group photo of officials and family representatives after a peace and reconciliation agreement" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-21">21 Dec 2026</time><span>Peace &amp; reconciliation</span></span>
+                <h3 class="card__title">KAPAYAPAAN SA HALIP NA HIDWAAN: APAT NA PAMILYA, NAGKASUNDO SA PAMUMUNO NI GOV. HATAMAN</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/posts/1632093955621223">
+                <span class="card__img"><img src="img/news/magtanah-farmers.jpg" width="1080" height="720" alt="MAGTANAH farmers receiving irrigation support materials from the provincial government" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-19">19 Dec 2026</time><span>Farmers’ support</span></span>
+                <h3 class="card__title">MAGTANAH FARMERS, HANDA SA EL NIÑO! PGB, NAGABOT NG IRRIGATION SUPPORT MATERIALS</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/posts/1630842389079713">
+                <span class="card__img"><img src="img/news/teamkapitolyo-bonus.jpg" width="859" height="720" alt="Provincial government employees during a staff recognition event" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-18">18 Dec 2026</time><span>Staff recognition</span></span>
+                <h3 class="card__title">SANA ALL? SA #TEAMKAPITOLYO, ALL!</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/posts/1629885932508692">
+                <span class="card__img"><img src="img/news/educational-assistance.jpg" width="1201" height="720" alt="Graduating college students at the Usap Tayo, GOB! educational assistance event" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-17">17 Dec 2026</time><span>Educational assistance</span></span>
+                <h3 class="card__title">190 GRADUATING COLLEGE STUDENTS, TUMANGGAP NG ₱5,000 EDUCATIONAL ASSISTANCE SA USAP TAYO, GOB!</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/videos/1160178203485985">
+                <span class="card__img"><img src="img/news/usap-tayo-gob.jpg" width="480" height="853" alt="Usap Tayo, GOB! video still" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-17">17 Dec 2026</time><span>Video</span></span>
+                <h3 class="card__title">Usap Tayo, GOB!</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/posts/1628300669333885">
+                <span class="card__img"><img src="img/news/payout-poster.jpg" width="720" height="720" alt="Poster for the Usap Tayo, GOB! educational assistance payout" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-16">16 Dec 2026</time><span>Payout</span></span>
+                <h3 class="card__title">USAP TAYO, GOB! | EDUCATIONAL ASSISTANCE PAYOUT</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+            <li class="card">
+              <a target="_blank" rel="noopener" href="https://www.facebook.com/1436553375175283/posts/1627763922720893">
+                <span class="card__img"><img src="img/news/mancom.jpg" width="1115" height="720" alt="Provincial offices during a management committee session" loading="lazy"></span>
+                <span class="card__meta"><time datetime="2026-12-15">15 Dec 2026</time><span>Governance</span></span>
+                <h3 class="card__title">MAS MAAYOS NA BUREAUCRACY, MAS EPEKTIBONG SERBISYO: PGB OFFICES, SUMAILALIM SA MANCOM AT S…</h3>
+                <span class="card__via">via the PGB Facebook page</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+        <div class="works__rail">
+          <div class="tabs" role="group" aria-label="Jump to an update">
+            <button type="button" data-card="0">Kapitolyo</button>
+            <button type="button" data-card="1">Kapayapaan</button>
+            <button type="button" data-card="2">MAGTANAH</button>
+            <button type="button" data-card="3">#TeamKapitolyo</button>
+            <button type="button" data-card="4">Education</button>
+            <button type="button" data-card="5">Usap Tayo</button>
+            <button type="button" data-card="6">Payout</button>
+            <button type="button" data-card="7">MANCOM</button>
+          </div>
+          <p class="works__count" aria-hidden="true"><b>01</b> / 08</p>
+          <a class="link-arrow" href="https://www.facebook.com/BasilanGov">Follow on Facebook</a>
+        </div>
+        </div>
+
+        <div class="recog panel reveal">
+          <figure class="recog__img"><img src="img/portal-sp.jpg" width="1600" height="1023" alt="Poster of the 17th Sangguniang Panlalawigan ng Basilan reading Serbisyong ISO-certified" loading="lazy"></figure>
+          <div class="recog__body">
+            <p class="eyebrow">Recognition</p>
+            <h3 class="h3">“Serbisyong ISO-certified!”</h3>
+            <p class="small">As stated by the 17th Sangguniang Panlalawigan ng Basilan.</p>
+            <p class="tbp"><span>Awards &amp; recognition</span><span>To be posted</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="sec sec--services" data-shot="services" data-hud="Province-wide · services grid" aria-labelledby="services-title">
+      <div class="services">
+        <p class="rule rule--wide reveal"><span>05</span><span>Services &amp; transparency</span></p>
+        <h2 id="services-title" class="h2 h2--xl reveal">What the Capitol <em>does for you</em>.</h2>
+        <ul class="svc-grid">
+          <li><a class="svc svc--eserv" href="e-services/index.html"><span class="svc__n">00</span><span class="svc__t">e&#8209;Services</span><span class="svc__d">Apply, pay and track online · concept demo</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/services/medical-assistance"><span class="svc__n">01</span><span class="svc__t">Medical Assistance</span><span class="svc__d">PSWDO AICS · PHO medical certificates</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/services/scholarships"><span class="svc__n">02</span><span class="svc__t">Scholarships</span><span class="svc__d">Educational assistance programs</span></a></li>
+          <li><a class="svc svc--photo" href="https://basilan.gov.ph/careers"><img src="img/portal-jobs.jpg" width="1600" height="1200" alt="" loading="lazy"><span class="svc__n">03</span><span class="svc__t">Job Openings</span><span class="svc__d">PHRMO · current vacancies</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/transparency/citizens-charter"><span class="svc__n">04</span><span class="svc__t">Social Assistance</span><span class="svc__d">Via the Citizen’s Charter</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/transparency/bac"><span class="svc__n">05</span><span class="svc__t">Bids &amp; Awards</span><span class="svc__d">BAC procurement notices</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/transparency/full-disclosure"><span class="svc__n">06</span><span class="svc__t">Full Disclosure</span><span class="svc__d">Financial documents</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/transparency/citizens-charter"><span class="svc__n">07</span><span class="svc__t">Citizen’s Charter</span><span class="svc__d">Service standards</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/transparency/budget"><span class="svc__n">08</span><span class="svc__t">Annual Budget</span><span class="svc__d">Provincial budget</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/downloads/templates"><span class="svc__n">09</span><span class="svc__t">Forms &amp; Templates</span><span class="svc__d">Downloads</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/downloads/plans"><span class="svc__n">10</span><span class="svc__t">Provincial Plans</span><span class="svc__d">Downloads</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/services/open-data"><span class="svc__n">11</span><span class="svc__t">Open Data</span><span class="svc__d">Budget, statistics, profile</span></a></li>
+          <li><a class="svc" href="https://basilan.gov.ph/gad"><span class="svc__n">12</span><span class="svc__t">GAD Corner</span><span class="svc__d">Gender and development</span></a></li>
+          <li><a class="svc svc--alert" href="#hotlines"><span class="svc__n">13</span><span class="svc__t">Emergency (PDRRMO)</span><span class="svc__d">Hotlines below</span></a></li>
+        </ul>
+        <div class="offices">
+          <p class="offices__label"><a class="link-arrow" href="https://basilan.gov.ph/government/offices">Directory of 18 offices</a></p>
+          <div class="marquee">
+            <ul class="marquee__row">
+              <li>PADMO</li><li>PPDO</li><li>PTO</li><li>PASSO</li><li>PACCO</li><li>PBO</li><li>PEO</li><li>PHO</li><li>PSWDO</li><li>PAO</li><li>PVET</li><li>PHRMO</li><li>Legal</li><li>GSO</li><li>PDRRMO</li><li>Information</li><li>Tourism</li><li>ICT</li>
+            </ul>
+            <ul class="marquee__row" aria-hidden="true">
+              <li>PADMO</li><li>PPDO</li><li>PTO</li><li>PASSO</li><li>PACCO</li><li>PBO</li><li>PEO</li><li>PHO</li><li>PSWDO</li><li>PAO</li><li>PVET</li><li>PHRMO</li><li>Legal</li><li>GSO</li><li>PDRRMO</li><li>Information</li><li>Tourism</li><li>ICT</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISIT ================= -->
+    <section id="visit" class="sec sec--visit" aria-labelledby="visit-title">
+      <div class="visit__intro" data-shot="visit" data-hud="Basilan · gateway to the Sulu Archipelago">
+        <p class="rule rule--wide reveal"><span>06</span><span>Visit Basilan</span></p>
+        <h2 id="visit-title" class="h2 h2--xl reveal">The gateway to the <em>Sulu Archipelago</em>.</h2>
+        <p class="lead reveal">Waterfalls, forested peaks, island beaches and the living weaving tradition of the Yakan people, a short boat ride from Zamboanga City.</p>
+      </div>
+
+      <div class="stops">
+        <article class="stop" data-shot="poi-bulingan" data-hud="Waypoint · Bulingan Falls">
+          <div class="panel stop__panel">
+            <p class="stop__n">Waypoint 01 · Lamitan City</p>
+            <h3 class="h3">Bulingan Falls</h3>
+            <p>A wide, multi-tiered waterfall with clear pools, a favourite for picnics and swimming.</p>
+          </div>
+        </article>
+        <article class="stop stop--right" data-shot="poi-calvario" data-hud="Waypoint · Calvario Peak">
+          <div class="panel stop__panel">
+            <p class="stop__n">Waypoint 02 · Lamitan City</p>
+            <h3 class="h3">Calvario Peak</h3>
+            <p>A forested mountain area with cool air and views over Lamitan and the coast.</p>
+          </div>
+        </article>
+        <article class="stop" data-shot="poi-kalun" data-hud="Waypoint · Datu Kalun Shrine">
+          <div class="panel stop__panel">
+            <p class="stop__n">Waypoint 03 · Lamitan City</p>
+            <h3 class="h3">Datu Kalun Shrine</h3>
+            <p>A park honouring Datu Kalun, the Yakan leader remembered in the history of Lamitan.</p>
+          </div>
+        </article>
+        <article class="stop stop--right" data-shot="poi-islands" data-hud="Waypoint · Island municipalities">
+          <div class="panel stop__panel">
+            <p class="stop__n">Waypoint 04 · Island municipalities</p>
+            <h3 class="h3">Islands and beaches</h3>
+            <p>Hadji Muhtamad, Tabuan-Lasa and the smaller islands offer quiet beaches, reefs and seaweed-farming villages.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="culture" data-shot="visit" data-hud="Basilan · culture">
+        <div class="weave reveal">
+          <svg class="weave__svg" viewBox="0 0 240 240" role="img" aria-labelledby="weave-cap">
+            <title id="weave-cap">Geometric pattern inspired by Yakan weaving</title>
+            <defs>
+              <pattern id="yk" width="60" height="60" patternUnits="userSpaceOnUse">
+                <rect width="60" height="60" fill="#0B5D3B"/>
+                <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="#E0A823"/>
+                <path d="M30 14 L46 30 L30 46 L14 30 Z" fill="#B3262B"/>
+                <path d="M30 22 L38 30 L30 38 L22 30 Z" fill="#F4EBD6"/>
+                <path d="M0 0 L8 0 L0 8 Z M60 0 L52 0 L60 8 Z M0 60 L8 60 L0 52 Z M60 60 L52 60 L60 52 Z" fill="#1F4E8C"/>
+                <rect x="28" y="0" width="4" height="4" fill="#F4EBD6"/><rect x="28" y="56" width="4" height="4" fill="#F4EBD6"/>
+              </pattern>
+            </defs>
+            <rect class="weave__fill" x="-60" y="-60" width="360" height="360" fill="url(#yk)"/>
+          </svg>
+          <p class="weave__cap">Pattern inspired by Yakan weaving</p>
+        </div>
+        <ul class="culture__list">
+          <li class="reveal"><h3 class="h4">Yakan weaving</h3><p>The Yakan are known across the Philippines for their colourful, geometric handwoven textiles. Visit weaving communities to see the looms at work and buy directly from weavers.</p></li>
+          <li class="reveal"><h3 class="h4">Lami-Lamihan Festival</h3><p>Lamitan’s festival celebrates Yakan culture with traditional music, dances, games and costumes.</p></li>
+          <li class="reveal"><h3 class="h4">Local food</h3><p>Fresh seafood, rice cakes and fruits from Basilan’s farms, including durian, lanzones and marang in season.</p></li>
+          <li class="reveal"><h3 class="h4">Getting here</h3><p>Fast craft and ferries run daily between Zamboanga City and Isabela City and Lamitan City.</p></li>
+        </ul>
+        <a class="btn" href="https://basilan.gov.ph/tourism">Plan a visit</a>
+      </div>
+    </section>
+
+    <!-- ================= VISION ================= -->
+    <section id="vision" class="sec sec--vision" data-shot="vision" data-hud="Basilan · 2035" aria-labelledby="vision-title">
+      <div class="vision">
+        <p class="rule rule--wide"><span>07</span><span>Vision 2035</span></p>
+        <h2 id="vision-title" class="visually-hidden">Vision 2035</h2>
+        <p class="vision__text">By 2035, we envision a peaceful, progressive and vibrant Basilan where all cultures flourish through sustainable development and good governance, safeguarding dignity and expanding opportunities for every Basileño.</p>
+        <ol class="goals">
+          <li class="reveal"><span class="goals__n">I</span><h3 class="h4">Peace and security</h3><p>Sustain peace through community-based programs, conflict resolution and support for returning former combatants.</p></li>
+          <li class="reveal"><span class="goals__n">II</span><h3 class="h4">Economic growth</h3><p>Raise farm and fishery productivity, especially rubber, coconut and seaweed, and connect producers to markets.</p></li>
+          <li class="reveal"><span class="goals__n">III</span><h3 class="h4">Infrastructure</h3><p>Build roads, ports, water systems and public facilities that link every municipality.</p></li>
+          <li class="reveal"><span class="goals__n">IV</span><h3 class="h4">Health and social services</h3><p>Improve access to health care, education and social protection for every Basileño.</p></li>
+          <li class="reveal"><span class="goals__n">V</span><h3 class="h4">Good governance</h3><p>Practice transparency, accountability and citizen participation in every office of the province.</p></li>
+        </ol>
+        <p class="values reveal"><span>Core values</span> Integrity, service, unity in diversity, and respect for the cultures and faiths of the Yakan, Tausug, Sama, Chavacano and settler communities.</p>
+        <a class="link-arrow reveal" href="https://basilan.gov.ph/about/vision-mission">Vision, mission &amp; goals</a>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="sec sec--contact" data-shot="contact" data-hud="Lamitan City · contact" aria-labelledby="contact-title">
+      <div class="contact">
+        <p class="rule rule--wide"><span>08</span><span>Reach the Capitol</span></p>
+        <h2 id="contact-title" class="h2 h2--xl">Hotlines &amp; contact</h2>
+        <div class="hotlines" id="hotlines">
+          <a class="hotline" href="tel:911"><span>National Emergency</span><b>911</b></a>
+          <a class="hotline hotline--gold" href="tel:+639667554000"><span>PDRRMO Basilan</span><b>+63 966 755 4000</b></a>
+        </div>
+        <div class="contact__grid">
+          <div class="panel contact__info">
+            <h3 class="h4">Provincial Government of Basilan</h3>
+            <p>Basilan People’s Capitol, Basilan Government Center, Sta. Clara, Lamitan City, Basilan</p>
+            <p><a href="mailto:info@basilan.gov.ph">info@basilan.gov.ph</a><br>Monday to Friday, 8:00 AM – 5:00 PM</p>
+            <p><a class="link-arrow" href="https://www.facebook.com/BasilanGov">facebook.com/BasilanGov</a></p>
+            <p><a class="link-arrow" href="https://basilan.gov.ph/contact">Send us a message</a></p>
+            <h3 class="h4 complaints__title">Complaints &amp; feedback</h3>
+            <ul class="complaints">
+              <li><img src="img/complaints-arta.webp" width="275" height="100" alt="Anti-Red Tape Authority" loading="lazy"><span><a href="mailto:complaints@arta.gov.ph">complaints@arta.gov.ph</a> · <a href="tel:8888">8888</a></span></li>
+              <li><img src="img/complaints-8888.webp" width="385" height="70" alt="8888 Citizens' Complaint Center" loading="lazy"><span><a href="sms:8888">Text 8888</a> · <a href="tel:8888">Call 8888</a></span></li>
+              <li><img src="img/complaints-ccb.webp" width="395" height="100" alt="CSC Contact Center ng Bayan" loading="lazy"><span><a href="sms:09088816565">0908-881-6565</a> · <a href="tel:16565">1-6565</a></span></li>
+              <li><img src="img/complaints-fms.webp" width="404" height="128" alt="Feedback Mechanism System, Province of Basilan" loading="lazy"><span><a href="mailto:info@basilan.gov.ph">info@basilan.gov.ph</a></span></li>
+            </ul>
+          </div>
+          <figure class="map panel">
+            <div class="map__frame">
+              <iframe title="Map of Lamitan City, Basilan, seat of the Basilan People's Capitol" src="https://www.google.com/maps?q=Lamitan+City,+Basilan&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <figcaption><span class="pin" aria-hidden="true"></span>Basilan People’s Capitol · Basilan Government Center, Sta. Clara, Lamitan City</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__brand">
+      <img src="img/seal.png" width="512" height="498" alt="" loading="lazy">
+      <img src="img/ph-coat-of-arms.png" width="500" height="555" alt="" loading="lazy">
+      <p><strong>Lumah Raayat Basilan</strong><br>Province of Basilan</p>
+    </div>
+    <ul class="site-footer__links">
+      <li><a href="https://basilan.gov.ph/about/history">History</a></li>
+      <li><a href="https://basilan.gov.ph/about/seal">Provincial Seal</a></li>
+      <li><a href="https://basilan.gov.ph/news">News</a></li>
+      <li><a href="https://basilan.gov.ph/events">Events</a></li>
+      <li><a href="https://basilan.gov.ph/municipalities">Municipalities &amp; City</a></li>
+      <li><a href="https://basilan.gov.ph/privacy">Privacy</a></li>
+    </ul>
+    <p class="site-footer__legal">Powered by: Provincial Government of Basilan - Information and Communication Technology Division. · Map: coastline and places © OpenStreetMap contributors, elevation from AWS Terrain Tiles. Heights are exaggerated 8 times and landmarks are enlarged. Lines at sea show distance from shore, not depth. · <span class="build">Concept build v11 · 22 Dec 2026</span></p>
+  </footer>
+
+  <aside class="place" id="place" tabindex="-1" aria-labelledby="place-name" hidden>
+    <button class="place__close" type="button" aria-label="Close and return to the full map"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2"/></svg></button>
+    <p class="place__sub"></p>
+    <h3 class="place__name" id="place-name"></h3>
+    <p class="place__text"></p>
+    <p class="place__pos"></p>
+    <a class="link-arrow place__link" href="#island"></a>
+  </aside>
+
+  <div class="hud is-hero" aria-hidden="true"><span class="hud__compass"><span class="hud__needle"><i>N</i></span></span><span class="hud__dot"></span><span class="hud__text">Basilan · top view</span><span class="hud__tilt">Tilt <b>01°</b></span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="basilan-map.js?v=1" defer></script>
+  <script src="places.js?v=1" defer></script>
+  <script src="weave.js?v=2" defer></script>
+  <script src="main.js?v=11" defer></script>
+  <script type="module">
+/* terrain (inlined so it also runs from file://). Same as concept 01, plus:
+   - it skips rendering while the weave hero still covers it (S.veiled),
+   - it publishes its contour lines and camera (S.contours) so weave.js can bend the
+     woven threads onto them,
+   - its draw-in (S.reveal, set from the hero scroll) finishes behind the cloth backdrop.
+     Without the backdrop it is slower, so a jump past the hero still plays the intro,
+   - the 'island' section uses the top-down to 3D tilt that 01 used in its hero. */
+/* Raayat · Basilan contour island (three.js r160, ES module).
+   Real coastline and elevation from basilan-map.js, heights exaggerated 8 times.
+   Places come from places.js; the landmark models are drawn far larger than life. */
+import * as THREE from 'three';
+
+const root = document.documentElement;
+const S = window.RAAYAT || (window.RAAYAT = { hero: 0, shot: 'hero', focus: null, veiled: false, reveal: 1, mouse: { x: 0, y: 0, active: false } });
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('terrain');
+const wpLayer = document.getElementById('waypoints');
+
+function fail() {
+  root.classList.add('no-webgl');
+  document.dispatchEvent(new CustomEvent('raayat:ready'));
+}
+
+function webglOK() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGL2RenderingContext && c.getContext('webgl2'));
+  } catch (e) { return false; }
+}
+
+/* ---------------- Height grid ---------------- */
+const MAP = window.BASILAN_MAP;
+const GRID = (function () {
+  const bin = atob(MAP.data), n = MAP.nx * MAP.nz, out = new Float32Array(n), raw = new Int32Array(n);
+  let p = 0, zeros = 0;
+  const varint = () => { let v = 0, s = 0, b; do { b = bin.charCodeAt(p++); v |= (b & 127) << s; s += 7; } while (b & 128); return v; };
+  for (let i = 0; i < n; i++) {
+    let e = 0;
+    if (zeros) zeros--;
+    else { const v = varint(); if (v === 0) zeros = varint(); else e = v & 1 ? -(v + 1) / 2 : v / 2; }
+    const c = i % MAP.nx, r = i >= MAP.nx;
+    const west = c ? raw[i - 1] : 0, north = r ? raw[i - MAP.nx] : 0;
+    raw[i] = e + (c && r ? west + north - raw[i - MAP.nx - 1] : c ? west : north);
+    out[i] = raw[i] / MAP.q;
+  }
+  return out;
+})();
+const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+
+/* World space: x = east, z = south, 1 unit = 400 m across and 50 m up */
+function heightAt(x, z) {
+  const c = Math.min(MAP.nx - 1.001, Math.max(0, (x / MAP.w + 0.5) * (MAP.nx - 1)));
+  const r = Math.min(MAP.nz - 1.001, Math.max(0, (z / MAP.d + 0.5) * (MAP.nz - 1)));
+  const i = Math.floor(r) * MAP.nx + Math.floor(c), u = c % 1, v = r % 1;
+  return (GRID[i] * (1 - u) + GRID[i + 1] * u) * (1 - v) + (GRID[i + MAP.nx] * (1 - u) + GRID[i + MAP.nx + 1] * u) * v;
+}
+const PLACES = window.BASILAN_PLACES.map((p) => ({ ...p, x: (p.lon - MAP.lon0) * MAP.kx, z: (MAP.lat0 - p.lat) * MAP.kz }));
+const AT = Object.fromEntries(PLACES.map((p) => [p.id, p]));
+/* a camera shot on a place; side: where the text panel sits (-1 left, 1 right) */
+const on = (id, side, shot) => ({ x: AT[id].x, z: AT[id].z, side, ...shot });
+
+/* Hypsometric tints: metres / 50, then the colour. Used by the shader and the hero threads. */
+const TINTS = [
+  [0, [0.16, 0.45, 0.27]], [2, [0.36, 0.58, 0.28]], [4.5, [0.74, 0.70, 0.31]],
+  [8, [0.86, 0.58, 0.24]], [12.5, [0.70, 0.36, 0.19]], [16, [0.60, 0.33, 0.25]], [18.5, [0.95, 0.89, 0.78]]
+];
+function tintAt(h) {
+  let i = 0;
+  while (i < TINTS.length - 2 && h > TINTS[i + 1][0]) i++;
+  const [a, ca] = TINTS[i], [b, cb] = TINTS[i + 1], t = Math.min(1, Math.max(0, (h - a) / (b - a)));
+  return ca.map((v, k) => v + (cb[k] - v) * t);
+}
+
+/* Camera shots: target (x,z), distance, polar angle from vertical, azimuth */
+const SHOTS = {
+  hero0:    { x: 15, z: -7,  d: 206, phi: 0.02, th: 0 },
+  hero1:    { x: 12, z: 0,   d: 156, phi: 0.92, th: -0.18 },
+  capitol:  on('poi-capitol', 1, { d: 46, phi: 1.0, th: -0.35 }),
+  leaders:  { x: 8, z: -8,   d: 112, phi: 1.12, th: 0.4, orbit: 0.035 },
+  works:    { x: 8, z: -6,   d: 140, phi: 0.82, th: 0.5 },
+  services: { x: 10, z: -4,  d: 170, phi: 0.3,  th: 0.1 },
+  visit:    { x: 6, z: 2,    d: 140, phi: 1.08, th: 0.25 },
+  'poi-bulingan': on('poi-bulingan', -1, { d: 34, phi: 0.95, th: 1.15 }),
+  'poi-calvario': on('poi-calvario', 1, { d: 38, phi: 1.05, th: -0.4 }),
+  'poi-kalun':    on('poi-kalun', -1, { d: 32, phi: 0.98, th: 0.2 }),
+  'poi-islands':  on('poi-islands', 1, { d: 48, phi: 1.05, th: -0.4 }),
+  vision:   { x: 8, z: -6,   d: 124, phi: 1.2, th: -0.7, orbit: 0.03 },
+  contact:  on('poi-capitol', 0, { d: 74, phi: 0.62, th: 0 })
+};
+
+const VERT = /* glsl */`
+attribute float aH;
+varying vec3 vN;
+varying float vH;
+varying vec3 vW;
+varying float vDist;
+void main() {
+  vH = aH;
+  vN = normal;
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vW = w.xyz;
+  vec4 mv = viewMatrix * w;
+  vDist = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+
+const glslColor = (c) => 'vec3(' + c.map((v) => v.toFixed(3)).join(', ') + ')';
+const FRAG = /* glsl */`
+uniform float uTint, uTime, uWarm, uReveal, uFocusAmt, uMouseAmt, uFogNear, uFogFar, uPx;
+uniform vec2 uFocus, uMouse, uHalf;
+uniform vec3 uBg;
+varying vec3 vN;
+varying float vH;
+varying vec3 vW;
+varying float vDist;
+
+float iso(float v, float w) {
+  float fw = max(fwidth(v), 1e-4);
+  float f = abs(fract(v - 0.5) - 0.5) / fw;
+  return 1.0 - smoothstep(w - 0.6, w + 0.6, f);
+}
+
+vec3 tintAt(float h) {
+  vec3 c = ${glslColor(TINTS[0][1])};
+${TINTS.slice(1).map(([h, c], i) => `  c = mix(c, ${glslColor(c)}, clamp((h - ${TINTS[i][0].toFixed(1)}) / ${(h - TINTS[i][0]).toFixed(1)}, 0.0, 1.0));`).join('\n')}
+  return c;
+}
+
+void main() {
+  vec3 nrm = normalize(vN);
+  float hN = clamp(vH / 18.5, 0.0, 1.0);
+  float land = smoothstep(-0.05, 0.05, vH);
+
+  vec3 cGold  = vec3(0.878, 0.659, 0.137);
+  vec3 cHot   = vec3(1.0, 0.85, 0.48);
+
+  /* Hypsometric fill + relief light from the northwest */
+  float lit = clamp(dot(nrm, normalize(vec3(-0.55, 0.62, -0.45))), 0.0, 1.0);
+  vec3 tint = tintAt(vH);
+  float shore = exp(min(vH, 0.0) * 0.55);
+  vec3 sea = mix(vec3(0.012, 0.062, 0.100), vec3(0.055, 0.260, 0.310), shore);
+  vec3 base = mix(sea * 0.85, tint * (0.16 + 0.62 * pow(lit, 1.6)), land);
+
+  /* Contours */
+  float w = uPx;
+  float minor = iso(vH, 0.45 * w) * land;
+  float major = iso(vH / 5.0, 0.95 * w) * land;
+  float coast = 1.0 - smoothstep(0.0, max(fwidth(vH), 1e-4) * 1.6 * w, abs(vH));
+  float depth = max(0.0, -vH);
+  float seaIso = iso(depth / 1.6, 0.45 * w) * (1.0 - land) * (1.0 - smoothstep(2.0, 11.0, depth));
+  float swell  = iso(depth / 3.0 - uTime * 0.07, 0.5 * w) * (1.0 - land) * (1.0 - smoothstep(0.8, 12.0, depth));
+  float grat   = max(iso(vW.x / 20.0, 0.35 * w), iso(vW.z / 20.0, 0.35 * w));
+
+  /* Lines are a lighter shade of the ground they cross */
+  vec3 minorCol = tint * 0.85;
+  vec3 majorCol = mix(tint, vec3(1.0, 0.95, 0.82), 0.35);
+  vec3 seaCol = vec3(0.16, 0.44, 0.52);
+
+  /* Focus rings (hovered LGU / current waypoint) */
+  float fd = distance(vW.xz, uFocus);
+  float rings = iso(fd / 2.4 - uTime * 0.55, 0.8 * w) * (1.0 - smoothstep(1.0, 18.0, fd)) * uFocusAmt;
+  float halo = exp(-fd * fd / 40.0) * uFocusAmt;
+
+  /* Pointer torch */
+  float md = distance(vW.xz, uMouse);
+  float torch = (1.0 - smoothstep(0.0, 26.0, md)) * uMouseAmt;
+
+  vec3 col = base;
+  col += minorCol * minor * (0.30 + 0.5 * torch);
+  col += majorCol * major * (0.62 + 0.4 * torch);
+  col = mix(col, vec3(0.80, 0.93, 0.84), coast * 0.8);
+  col += seaCol * seaIso * 0.32;
+  col += seaCol * swell * 0.22;
+  col += vec3(0.20, 0.34, 0.36) * grat * 0.10;
+  col = mix(uBg, col, uTint);
+  col += cHot * rings * 0.9 + cGold * halo * 0.22;
+
+  /* Intro sweep: contours draw outwards from the summit */
+  float rd = length(vec2(vW.x * 0.7, vW.z * 1.1));
+  float front = uReveal * 190.0;
+  float hidden = smoothstep(front - 18.0, front, rd);
+  float edge = (1.0 - smoothstep(0.0, 6.0, abs(rd - front + 4.0))) * (1.0 - step(1.0, uReveal));
+  col = mix(col, uBg, hidden);
+  col += cGold * edge * 0.35 * land;
+
+  /* Fade to background at plane borders + fog */
+  vec2 b = uHalf - abs(vW.xz);
+  float bord = smoothstep(0.0, 40.0, min(b.x, b.y));
+  float fog = smoothstep(uFogNear, uFogFar, vDist);
+  col = mix(uBg, col, bord * (1.0 - fog));
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+/* ---------------- Contour lines for the weave hand-over ----------------
+   Marching squares over the same height grid the mesh uses. Each closed line is split at its
+   west and east ends into two arcs running west to east, like a thread across the loom.
+   Levels and colours match the shader: coast 0, index line every 5 (250 m), line every 1 (50 m). */
+const lineRgb = (h, k) => tintAt(h).map((v) => Math.round(255 * Math.min(1, v * k)));
+const CONTOURS = [
+  { h: 0, rgb: [190, 222, 200], width: 1.6 },
+  ...[5, 10, 15].map((h) => ({ h, rgb: lineRgb(h, 1.05), width: 1.5 })),
+  ...[1, 2, 3, 4, 6, 8, 12].map((h) => ({ h, rgb: lineRgb(h, 0.62), width: 1 }))
+];
+function contourArcs(hs, nx, nz, W, D) {
+  const STEPS = 128, MIN_LENGTH = 18, arcs = [];
+  const point = (e, h) => {
+    const i = e >> 1, j = i + (e & 1 ? nx : 1);
+    const t = (h - hs[i]) / (hs[j] - hs[i]);
+    const c = i % nx + (e & 1 ? 0 : t), r = Math.floor(i / nx) + (e & 1 ? t : 0);
+    return [(c / (nx - 1) - 0.5) * W, (r / (nz - 1) - 0.5) * D];
+  };
+  for (const { h, rgb, width } of CONTOURS) {
+    const links = new Map();
+    const link = (a, b) => {
+      if (links.has(a)) links.get(a).push(b); else links.set(a, [b]);
+      if (links.has(b)) links.get(b).push(a); else links.set(b, [a]);
+    };
+    for (let r = 0; r < nz - 1; r++) for (let c = 0; c < nx - 1; c++) {
+      const i = r * nx + c;
+      const a = hs[i] > h, b = hs[i + 1] > h, d = hs[i + nx + 1] > h, f = hs[i + nx] > h;
+      if (a === b && b === d && d === f) continue;
+      const cut = [];
+      if (a !== b) cut.push(i * 2);
+      if (b !== d) cut.push((i + 1) * 2 + 1);
+      if (d !== f) cut.push((i + nx) * 2);
+      if (f !== a) cut.push(i * 2 + 1);
+      link(cut[0], cut[1]);
+      if (cut.length === 4) link(cut[2], cut[3]);
+    }
+    const seen = new Set();
+    for (const start of links.keys()) {
+      if (seen.has(start)) continue;
+      const loop = [];
+      let e = start;
+      while (e !== undefined) { seen.add(e); loop.push(point(e, h)); e = links.get(e).find((n) => !seen.has(n)); }
+      let length = 0;
+      for (let i = 1; i < loop.length; i++) length += Math.hypot(loop[i][0] - loop[i - 1][0], loop[i][1] - loop[i - 1][1]);
+      const gap = Math.hypot(loop[0][0] - loop[loop.length - 1][0], loop[0][1] - loop[loop.length - 1][1]);
+      if (length < MIN_LENGTH || gap > 4) continue; // islets, and lines cut by the map edge
+      let west = 0, east = 0;
+      loop.forEach((p, i) => { if (p[0] < loop[west][0]) west = i; if (p[0] > loop[east][0]) east = i; });
+      for (const dir of [1, -1]) {
+        const line = [];
+        for (let i = west; ; i = (i + dir + loop.length) % loop.length) { line.push(loop[i]); if (i === east) break; }
+        const at = [0];
+        for (let i = 1; i < line.length; i++) at.push(at[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+        const pts = new Float32Array(STEPS * 3);
+        let k = 0, zSum = 0;
+        for (let s = 0; s < STEPS; s++) {
+          const goal = at[at.length - 1] * s / (STEPS - 1);
+          while (k < line.length - 2 && at[k + 1] < goal) k++;
+          const t = Math.min(1, (goal - at[k]) / Math.max(1e-6, at[k + 1] - at[k]));
+          pts[s * 3] = line[k][0] + (line[k + 1][0] - line[k][0]) * t;
+          pts[s * 3 + 1] = h >= 0 ? h : h * 0.12;
+          pts[s * 3 + 2] = line[k][1] + (line[k + 1][1] - line[k][1]) * t;
+          zSum += pts[s * 3 + 2];
+        }
+        arcs.push({ pts, rgb, width, z: zSum / STEPS, length });
+      }
+    }
+  }
+  // the longest lines carry the shape; the rest appear with the terrain
+  return arcs.sort((a, b) => b.length - a.length).slice(0, 64).sort((a, b) => a.z - b.z);
+}
+
+function init() {
+  if (!canvas || !webglOK()) return fail();
+
+  const small = Math.min(window.innerWidth, window.innerHeight) < 600;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.setClearColor(0x04110b, 1);
+  // If the contour shader fails to compile on this GPU, keep the CSS contour fallback
+  // instead of showing an empty canvas.
+  let shaderFailed = false, dead = false;
+  renderer.debug.onShaderError = function () { shaderFailed = true; };
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 900);
+
+  const W = MAP.w, D = MAP.d, step = small ? 2 : 1;
+  const SX = (MAP.nx - 1) / step, SZ = (MAP.nz - 1) / step;
+  const geo = new THREE.PlaneGeometry(W, D, SX, SZ);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const hs = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const h = heightAt(x, z);
+    hs[i] = h;
+    pos.setY(i, h >= 0 ? h : h * 0.12);
+  }
+  geo.setAttribute('aH', new THREE.BufferAttribute(hs, 1));
+  geo.computeBoundingSphere();
+  geo.computeVertexNormals();
+  // the threads need the contours only when the hero animates
+  const contours = reduced ? null : { arcs: contourArcs(hs, SX + 1, SZ + 1, W, D), matrix: null, canvas };
+  const viewProj = new THREE.Matrix4();
+
+  const uniforms = {
+    uTint: { value: 1 }, uTime: { value: 0 }, uWarm: { value: 0 }, uReveal: { value: reduced ? 1 : 0 },
+    uFocus: { value: new THREE.Vector2(999, 999) }, uFocusAmt: { value: 0 },
+    uMouse: { value: new THREE.Vector2(999, 999) }, uMouseAmt: { value: 0 },
+    uFogNear: { value: 150 }, uFogFar: { value: 380 },
+    uHalf: { value: new THREE.Vector2(W / 2, D / 2) },
+    // Raw sRGB values: this ShaderMaterial writes colours without colour-space conversion,
+    // so a THREE.Color (stored linear) would render darker than the #04110B clear colour.
+    uBg: { value: new THREE.Vector3(4 / 255, 17 / 255, 11 / 255) },
+    uPx: { value: 1 }
+  };
+  const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms });
+  scene.add(new THREE.Mesh(geo, mat));
+
+  /* Floating dust above the island (very light) */
+  const N = small ? 260 : 520;
+  const pGeo = new THREE.BufferGeometry();
+  const pArr = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    pArr[i * 3] = (Math.random() - 0.5) * 220;
+    pArr[i * 3 + 1] = 4 + Math.random() * 40;
+    pArr[i * 3 + 2] = (Math.random() - 0.5) * 150;
+  }
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
+  const pMat = new THREE.PointsMaterial({ color: 0xe0a823, size: 0.7, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const dust = new THREE.Points(pGeo, pMat);
+  scene.add(dust);
+
+  /* ---------- Landmark models (low-poly, base at y = 0, front facing south) ---------- */
+  scene.add(new THREE.HemisphereLight(0xeaf4ff, 0x2c3a2e, 1.5));
+  const sun = new THREE.DirectionalLight(0xfff0d0, 2.6);
+  sun.position.set(-0.55, 0.9, 0.55);
+  scene.add(sun);
+  const paint = {};
+  const solid = (hex) => paint[hex] || (paint[hex] = new THREE.MeshLambertMaterial({ color: hex, flatShading: true, side: THREE.DoubleSide }));
+  const CREAM = 0xf3e9d2, WHITE = 0xf7f7f2, RED = 0xc3292e, GOLD = 0xe0a823, GREEN = 0x1f7a4d, STONE = 0x8d8f86, LEAF = 0x3f9a4c, WOOD = 0x7a5230, WATER = 0x9fdcf0, BLUE = 0x1e3e9a, SAND = 0xf0dcae;
+  function part(g, geometry, hex, x, y, z) { const m = new THREE.Mesh(geometry, solid(hex)); m.position.set(x, y, z); g.add(m); return m; }
+  const box = (g, w, h, d, hex, x, y, z) => part(g, new THREE.BoxGeometry(w, h, d), hex, x, y + h / 2, z);
+  const rod = (g, top, base, h, hex, x, y, z, n = 10) => part(g, new THREE.CylinderGeometry(top, base, h, n), hex, x, y + h / 2, z);
+  // gable roof: a triangle w wide and h high, d long, ridge along z
+  function gable(g, w, h, d, hex, x, y, z) {
+    const s = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, h)]);
+    return part(g, new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), hex, x, y, z - d / 2);
+  }
+  function cross(g, x, y, z) { box(g, 0.08, 0.6, 0.08, GOLD, x, y, z); box(g, 0.34, 0.08, 0.08, GOLD, x, y + 0.34, z); }
+  function flag(g, x, y, z, hex) { rod(g, 0.04, 0.05, 1.6, WHITE, x, y, z, 6); box(g, 0.8, 0.45, 0.04, hex, x + 0.42, y + 1.1, z); }
+  function palm(g, x, z, h) {
+    rod(g, 0.06, 0.1, h, WOOD, x, 0, z, 6);
+    for (let i = 0; i < 6; i++) {
+      const leaf = part(g, new THREE.ConeGeometry(0.16, 1.1, 4), LEAF, x + Math.cos(i * 1.047) * 0.45, h - 0.08, z + Math.sin(i * 1.047) * 0.45);
+      leaf.rotation.set(Math.sin(i * 1.047) * 1.8, 0, -Math.cos(i * 1.047) * 1.8);
+    }
+  }
+  const BUILD = {
+    capitol(g) {
+      box(g, 5, 0.25, 2.8, STONE, 0, 0, 0); box(g, 4.4, 0.2, 2.4, CREAM, 0, 0.25, 0);
+      box(g, 4, 1.4, 1.5, CREAM, 0, 0.45, -0.3);
+      for (let i = 0; i < 6; i++) rod(g, 0.1, 0.11, 1.3, WHITE, -1.5 + i * 0.6, 0.45, 0.75, 8);
+      box(g, 3.6, 0.18, 0.7, WHITE, 0, 1.75, 0.6); gable(g, 3.6, 0.75, 0.7, GOLD, 0, 1.93, 0.6);
+      box(g, 4.2, 0.15, 1.7, GREEN, 0, 1.85, -0.3); flag(g, 0, 2.5, -0.3, BLUE);
+    },
+    peak(g) { rod(g, 0.35, 0.9, 0.6, STONE, 0, 0, 0, 6); rod(g, 0.2, 0.45, 0.5, STONE, 0, 0.6, 0, 5); flag(g, 0, 1, 0, RED); },
+    falls(g) {
+      [[3.4, 2.4, -0.9], [3, 1.5, -0.1], [2.6, 0.7, 0.6]].forEach(([w, h, z]) => {
+        box(g, w, h, 0.9, 0x5d6b57, 0, 0, z); box(g, w * 0.62, h, 0.08, WATER, 0, 0.03, z + 0.46); box(g, w * 0.62, 0.05, 0.92, WATER, 0, h, z);
+      });
+      rod(g, 1.7, 1.7, 0.1, 0x3fa9c9, 0, 0, 1.6, 14); palm(g, -2, 0.6, 1.9); palm(g, 2, 0.2, 2.3);
+    },
+    chapel(g) { box(g, 1.6, 1.1, 2.2, WHITE, 0, 0, 0); gable(g, 2, 0.9, 2.4, RED, 0, 1.1, 0); box(g, 0.45, 0.7, 0.06, WOOD, 0, 0, 1.12); cross(g, 0, 1.95, 1); },
+    shrine(g) {
+      rod(g, 1.9, 1.9, 0.2, LEAF, 0, 0, 0, 3); rod(g, 0.9, 1.05, 0.3, STONE, 0, 0.2, 0, 8); box(g, 0.75, 1, 0.75, CREAM, 0, 0.5, 0);
+      rod(g, 0.17, 0.28, 0.85, GOLD, 0, 1.5, 0, 8); part(g, new THREE.SphereGeometry(0.17, 8, 6), GOLD, 0, 2.5, 0);
+    },
+    church(g) {
+      box(g, 1.9, 1.5, 3, CREAM, 0.4, 0, -0.3); gable(g, 2.3, 1, 3.1, RED, 0.4, 1.5, -0.3);
+      box(g, 0.95, 2.9, 0.95, CREAM, -1, 0, 0.8); rod(g, 0, 0.72, 1, RED, -1, 2.9, 0.8, 4).rotation.y = Math.PI / 4; cross(g, -1, 3.8, 0.8);
+      box(g, 0.5, 0.8, 0.06, WOOD, 0.4, 0, 1.22);
+    },
+    mosque(g) {
+      box(g, 2.6, 1.2, 2.2, WHITE, 0, 0, 0); rod(g, 0.8, 0.8, 0.3, WHITE, 0, 1.2, 0, 12);
+      part(g, new THREE.SphereGeometry(0.85, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), GREEN, 0, 1.5, 0); rod(g, 0.03, 0.03, 0.5, GOLD, 0, 2.3, 0, 5);
+      [-1.6, 1.6].forEach((x) => { rod(g, 0.17, 0.22, 2.7, WHITE, x, 0, 1, 8); rod(g, 0.28, 0.28, 0.1, GREEN, x, 2.1, 1, 8); rod(g, 0, 0.24, 0.55, GREEN, x, 2.7, 1, 8); });
+      box(g, 0.6, 0.8, 0.06, GREEN, 0, 0, 1.12);
+    },
+    beach(g) { rod(g, 2.2, 2.4, 0.12, SAND, 0, 0, 0, 14); palm(g, -1, -0.5, 2.3); palm(g, 0.2, -1, 1.8); rod(g, 0.04, 0.04, 1.1, WHITE, 1, 0.1, 0.5, 5); rod(g, 0.05, 0.75, 0.35, RED, 1, 1.05, 0.5, 8); },
+    lighthouse(g) {
+      rod(g, 1, 1.15, 0.3, STONE, 0, 0, 0, 10);
+      [[0.62, WHITE], [0.55, RED], [0.48, WHITE], [0.41, RED]].forEach(([r, hex], i) => rod(g, r - 0.07, r, 0.75, hex, 0, 0.3 + i * 0.75, 0, 12));
+      rod(g, 0.55, 0.55, 0.1, STONE, 0, 3.3, 0, 12); rod(g, 0.27, 0.27, 0.45, 0xffe28a, 0, 3.4, 0, 8); rod(g, 0, 0.42, 0.4, RED, 0, 3.85, 0, 10);
+    },
+    islands(g) {
+      rod(g, 1.5, 1.8, 0.14, SAND, -1.2, 0, -0.4, 12); palm(g, -2, -0.6, 2.1);
+      [[-1.6, 0.1], [-0.6, 0.1], [-1.6, -0.9], [-0.6, -0.9]].forEach(([x, z]) => rod(g, 0.05, 0.05, 0.8, WOOD, x, 0, z, 5));
+      box(g, 1.4, 0.7, 1.3, 0xa87c4a, -1.1, 0.75, -0.4); gable(g, 1.9, 0.75, 1.7, 0xc9a765, -1.1, 1.45, -0.4);
+      box(g, 2, 0.18, 0.4, WOOD, 1.8, 0.05, 1); rod(g, 0.03, 0.04, 2.2, WOOD, 1.8, 0.1, 1, 5);
+      [RED, GOLD, CREAM, GREEN, BLUE].forEach((hex, i) => { // vinta sail, one stripe per colour
+        const a = i / 5, b = (i + 1) / 5;
+        const s = new THREE.Shape([new THREE.Vector2(a * 1.5, 0), new THREE.Vector2(b * 1.5, 0), new THREE.Vector2(b * 0.75, b < 1 ? 1.7 * b : 1.7), new THREE.Vector2(a * 0.75, 1.7 * a)]);
+        part(g, new THREE.ShapeGeometry(s), hex, 1.1, 0.5, 1.02);
+      });
+    }
+  };
+  const models = [];
+  PLACES.forEach((p) => {
+    if (p.kind !== 'poi') return;
+    const g = new THREE.Group();
+    BUILD[p.icon](g);
+    g.rotation.y = p.view || 0;
+    g.userData.place = p;
+    scene.add(g);
+    models.push(g);
+  });
+
+  /* ---------- Waypoints (DOM, projected) ---------- */
+  const wps = [];
+  function makeWp(p, kind) {
+    const a = document.createElement('a');
+    a.className = 'wp wp--' + kind + (p.cls ? ' ' + p.cls : '');
+    a.tabIndex = -1; // the keyboard route is the municipality list and the landmark buttons
+    a.href = p.href || '#island';
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      document.dispatchEvent(new CustomEvent('raayat:pick', { detail: { id: p.id } }));
+    });
+    if (kind === 'poi') {
+      const pin = document.createElement('span'); pin.className = 'wp__pin';
+      pin.innerHTML = window.BASILAN_ICON(p.icon);
+      a.style.setProperty('--lean', p.lean + 'px');
+      a.appendChild(pin);
+    }
+    const dot = document.createElement('span'); dot.className = 'wp__dot';
+    const lab = document.createElement('span'); lab.className = 'wp__label';
+    lab.textContent = p.name;
+    const sm = document.createElement('small'); sm.textContent = p.sub; lab.appendChild(sm);
+    a.append(dot, lab);
+    a.addEventListener('mouseenter', () => document.dispatchEvent(new CustomEvent('raayat:hover', { detail: { id: p.id } })));
+    a.addEventListener('mouseleave', () => document.dispatchEvent(new CustomEvent('raayat:hover', { detail: { id: null } })));
+    wpLayer.appendChild(a);
+    const y = Math.max(0, heightAt(p.x, p.z)) + 0.8;
+    const wp = { p, el: a, kind, v: new THREE.Vector3(p.x, y, p.z), tmp: new THREE.Vector3() };
+    wps.push(wp);
+    const model = models.find((m) => m.userData.place === p);
+    if (model) model.userData.wp = wp;
+  }
+  if (wpLayer) {
+    PLACES.forEach((p) => makeWp(p, p.kind));
+  }
+
+  /* ---------- Sizing ---------- */
+  let vw = 1, vh = 1;
+  function resize() {
+    vw = window.innerWidth; vh = window.innerHeight;
+    renderer.setSize(vw, vh, false);
+    camera.aspect = vw / vh;
+    camera.updateProjectionMatrix();
+    uniforms.uPx.value = Math.min(1.6, Math.max(0.9, renderer.getPixelRatio() * 0.75));
+    if (reduced && !dead) renderFrame(0, 0);
+  }
+
+  /* ---------- Camera state ---------- */
+  const cam = { x: 15, z: -7, d: 206, phi: 0.02, th: 0, sx: 0, sy: 0, zoom: 1 };
+  const target = { ...cam };
+  let orbitAcc = 0;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const look = new THREE.Vector3();
+
+  function aspectScale() {
+    // Portrait screens need to back off to keep the island in frame
+    const a = camera.aspect;
+    return a >= 1.3 ? 1 : Math.min(2.3, 1.3 / Math.max(0.4, a));
+  }
+
+  function pickTarget(t, dt) {
+    const shot = S.shot || 'hero', pick = AT[S.select], wide = camera.aspect > 1.1;
+    target.sx = target.sy = 0; target.zoom = 1;
+    if (pick) {
+      target.x = pick.x; target.z = pick.z; target.th = pick.view || -0.2; target.phi = 1.02;
+      target.d = pick.kind === 'poi' ? 27 : 46;
+      target.d += Math.min(60, Math.hypot(pick.x - cam.x, pick.z - cam.z) * 0.9); // rise, travel, then settle
+      target.zoom = 1.2 / Math.max(1.2, aspectScale()); // close-ups need less back-off on phones
+      target.sy = wide ? 0 : 0.2;                       // clear of the card at the bottom
+    } else if (shot === 'hero' || shot === 'island' || reduced) {
+      const k = reduced ? 0.55 : ease(Math.min(1, Math.max(0, S.hero || 0)));
+      const a = SHOTS.hero0, b = SHOTS.hero1;
+      target.x = lerp(a.x, b.x, k); target.z = lerp(a.z, b.z, k);
+      target.d = lerp(a.d, b.d, k); target.phi = lerp(a.phi, b.phi, k);
+      target.th = lerp(a.th, b.th, k) + (reduced ? 0 : Math.sin(t * 0.06) * 0.06 * k);
+    } else {
+      const s = SHOTS[shot] || SHOTS.works;
+      if (s.orbit) orbitAcc += s.orbit * dt; else orbitAcc *= 0.995;
+      target.x = s.x; target.z = s.z; target.d = s.d; target.phi = s.phi;
+      target.th = s.th + orbitAcc;
+      if (wide) target.sx = (s.side || 0) * 0.19;       // keep the place clear of the text panel
+    }
+    if (S.mouse && S.mouse.active && !reduced) {
+      target.th += S.mouse.x * 0.08;
+      target.phi = Math.max(0.02, target.phi - S.mouse.y * 0.05);
+    }
+  }
+
+  function applyCamera() {
+    const d = cam.d * aspectScale() * cam.zoom;
+    const ty = Math.max(0, heightAt(cam.x, cam.z)) * 0.5;
+    look.set(cam.x, ty, cam.z);
+    const sp = Math.sin(cam.phi), cp = Math.cos(cam.phi);
+    camera.position.set(cam.x + d * sp * Math.sin(cam.th), ty + d * cp, cam.z + d * sp * Math.cos(cam.th));
+    camera.position.y = Math.max(camera.position.y, heightAt(camera.position.x, camera.position.z) + 5); // never inside a hill
+    camera.up.set(0, 1, 0);
+    camera.lookAt(look);
+    camera.setViewOffset(vw, vh, cam.sx * vw, cam.sy * vh, vw, vh);
+    // models stay readable from far away, and rise as the camera tilts (from above the icons do the job)
+    const size = Math.min(2, Math.max(0.7, d / 62)) * Math.max(0.001, smooth(0.25, 0.6, cam.phi));
+    for (const m of models) {
+      const p = m.userData.place, x = p.x + p.nudge[0] * size, z = p.z + p.nudge[1] * size;
+      m.scale.setScalar(size);
+      m.position.set(x, Math.max(0, heightAt(x, z)) - 0.05, z);
+      if (m.userData.wp) m.userData.wp.v.set(x, m.position.y + 0.8, z);
+    }
+    uniforms.uFogNear.value = d * 0.95;
+    uniforms.uFogFar.value = d * 2.6 + 40;
+  }
+
+  /* ---------- Pointer → ground ---------- */
+  const ray = new THREE.Raycaster();
+  const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), -4);
+  const hit = new THREE.Vector3();
+  const ndc = new THREE.Vector2();
+
+  /* ---------- Frame ---------- */
+  let warm = 0, focusAmt = 0, mouseAmt = 0, time = 0, lastMode = '';
+  const focusV = new THREE.Vector2(999, 999);
+  const compass = document.querySelector('.hud__needle');
+  const tiltEl = document.querySelector('.hud__tilt b');
+  let lastTilt = -1;
+
+  function renderFrame(t, dt) {
+    time = t;
+    pickTarget(t, dt);
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 2.1);
+    cam.x = lerp(cam.x, target.x, k); cam.z = lerp(cam.z, target.z, k);
+    cam.d = lerp(cam.d, target.d, k); cam.phi = lerp(cam.phi, target.phi, k);
+    cam.th = lerp(cam.th, target.th, k);
+    cam.sx = lerp(cam.sx, target.sx, k); cam.sy = lerp(cam.sy, target.sy, k); cam.zoom = lerp(cam.zoom, target.zoom, k);
+    applyCamera();
+
+    /* Warmth: grows over the hero, full afterwards */
+    const shot = S.shot || 'hero';
+    const warmT = reduced ? 0.7 : (shot === 'hero' ? 0.08 : shot === 'island' ? Math.min(1, 0.12 + (S.hero || 0) * 1.35) : 1);
+    warm = lerp(warm, warmT, reduced ? 1 : 1 - Math.exp(-dt * 3));
+    uniforms.uWarm.value = warm;
+    // full colour where the map is the subject, dimmed where text sits on it
+    const tintT = S.select || shot === 'hero' || shot === 'island' || shot === 'capitol' || shot.indexOf('poi-') === 0 ? 1 : 0.5;
+    uniforms.uTint.value = lerp(uniforms.uTint.value, tintT, reduced ? 1 : 1 - Math.exp(-dt * 2.5));
+    uniforms.uTime.value = reduced ? 0 : t;
+
+    /* Reveal */
+    if (!reduced) {
+      const goal = typeof S.reveal === 'number' ? S.reveal : 1;
+      const cur = uniforms.uReveal.value;
+      // follow the scroll, but never faster than ~2.6 s for a full draw-in (1.2 s to undo);
+      // behind the cloth nobody sees it, so catch up quickly there
+      const fill = S.cover > 0.5 ? 0.4 : 2.6;
+      uniforms.uReveal.value = goal > cur ? Math.min(goal, cur + dt / fill) : Math.max(goal, cur - dt / 1.2);
+    }
+
+    /* Focus: hovered place, then the selected one, then the waypoint of the current shot */
+    let fp = AT[S.focus] || AT[S.select] || AT[shot] || null;
+    if (!fp && (shot === 'capitol' || shot === 'contact')) fp = AT['poi-capitol'];
+    if (fp) focusV.set(fp.x, fp.z);
+    focusAmt = lerp(focusAmt, fp ? 1 : 0, reduced ? 1 : 1 - Math.exp(-dt * 5));
+    if (fp) uniforms.uFocus.value.copy(focusV);
+    uniforms.uFocusAmt.value = focusAmt;
+
+    /* Pointer torch */
+    if (S.mouse && S.mouse.active && !reduced) {
+      ndc.set(S.mouse.x, S.mouse.y);
+      ray.setFromCamera(ndc, camera);
+      if (ray.ray.intersectPlane(ground, hit)) uniforms.uMouse.value.set(hit.x, hit.z);
+    }
+    mouseAmt = lerp(mouseAmt, S.mouse && S.mouse.active && !reduced ? 1 : 0, 1 - Math.exp(-(dt || 0.016) * 4));
+    uniforms.uMouseAmt.value = mouseAmt;
+
+    /* Dust */
+    if (!reduced) {
+      pMat.opacity = (0.18 + 0.4 * warm) * smooth(60, 120, cam.d); // the specks turn into squares up close
+      dust.rotation.y = t * 0.004;
+      dust.position.y = Math.sin(t * 0.3) * 1.2;
+    }
+
+    const built = uniforms.uReveal.value > 0.9;
+    for (const m of models) m.visible = built;
+    renderer.render(scene, camera);
+    if (contours) {
+      contours.matrix = viewProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements;
+      S.contours = contours;
+    }
+
+    /* HUD instruments: compass needle follows the camera azimuth, tilt in degrees */
+    if (compass) compass.style.transform = 'rotate(' + (cam.th * 57.2958).toFixed(1) + 'deg)';
+    if (tiltEl) {
+      const tilt = Math.round(cam.phi * 57.2958);
+      if (tilt !== lastTilt) { tiltEl.textContent = (tilt < 10 ? '0' : '') + tilt + '°'; lastTilt = tilt; }
+    }
+
+    /* Waypoints */
+    if (wpLayer) {
+      if (shot !== lastMode) { wpLayer.setAttribute('data-mode', shot); lastMode = shot; }
+      wpLayer.classList.toggle('is-tilted', cam.phi > 0.55); // the models take over from the flat icons
+      const showLgu = Math.min(1, Math.max(0, (uniforms.uReveal.value - 0.45) * 3));
+      for (const w of wps) {
+        w.tmp.copy(w.v).project(camera);
+        const off = w.tmp.z > 1 || Math.abs(w.tmp.x) > 1.15 || Math.abs(w.tmp.y) > 1.15;
+        const x = (w.tmp.x * 0.5 + 0.5) * vw;
+        const y = (-w.tmp.y * 0.5 + 0.5) * vh;
+        w.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+        w.el.classList.toggle('is-hidden', off);
+        w.el.style.opacity = off ? '0' : (showLgu < 1 && (w.kind === 'lgu' || shot === 'hero' || shot === 'island') ? String(showLgu) : '');
+        w.el.classList.toggle('is-active', w.p.id === S.focus || w.p.id === S.select);
+        if (w.kind === 'poi') w.el.classList.toggle('is-current', w.p.id === shot);
+      }
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  function giveUp() {
+    if (dead) return;
+    dead = true;
+    S.contours = null;
+    if (wpLayer) wpLayer.textContent = '';
+    root.classList.remove('gl-ready');
+    fail();
+  }
+  function ready() {
+    if (shaderFailed) { console.warn('Raayat: contour shader did not compile, using the CSS fallback.'); giveUp(); return; }
+    root.classList.add('gl-ready');
+    document.dispatchEvent(new CustomEvent('raayat:ready'));
+  }
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); giveUp(); });
+
+  if (reduced) {
+    renderFrame(0, 0);
+    ready();
+    if (dead) return;
+    // Re-render the static frame only when state changes
+    let pending = false;
+    const req = () => { if (pending || dead) return; pending = true; requestAnimationFrame(() => { pending = false; renderFrame(0, 0); }); };
+    document.addEventListener('raayat:hover', req);
+    document.addEventListener('raayat:select', req);
+    document.querySelectorAll('[data-lgu]').forEach((a) => { a.addEventListener('mouseenter', req); a.addEventListener('focus', req); a.addEventListener('mouseleave', req); a.addEventListener('blur', req); });
+    return;
+  }
+
+  let first = true, clock = 0;
+  const tick = (t, dt) => {
+    if (dead) return;
+    const step = Math.min(0.1, dt || 0.016);
+    clock += step;
+    // still fully covered by the weave hero: skip the GPU work
+    if (!first && S.veiled) return;
+    renderFrame(clock, step);
+    if (first) { first = false; ready(); }
+  };
+  if (window.RaayatLoop) window.RaayatLoop.add(tick);
+  else {
+    let last = performance.now();
+    const raf = (now) => { if (!document.hidden) tick(now / 1000, (now - last) / 1000); last = now; if (!dead) requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+}
+
+try { init(); } catch (err) { fail(); }
+
+</script>
+</body>
+</html>
