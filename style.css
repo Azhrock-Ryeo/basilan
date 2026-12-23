@@ -777,3 +777,32 @@ html:not(.gl-ready) .island__hint { visibility: hidden; }
 .svc--eserv { background: rgba(224,168,35,.14); }
 .svc--eserv .svc__t { color: var(--gold-hot); }
 .nav a.nav__eserv { white-space: nowrap; }
+
+/* v14: navigation bar no longer overlaps the name on medium screens */
+@media (min-width: 1181px) {
+  .nav { position: static; transform: none; flex: 0 1 auto; margin: 0 auto; }
+  .nav ul { flex-wrap: nowrap; }
+  .nav a { white-space: nowrap; }
+}
+/* v14: once the page scrolls, a soft dark band keeps the header readable over headings */
+.site-header.is-scrolled { background: linear-gradient(180deg, rgba(4,17,11,.94), rgba(4,17,11,.72) 68%, rgba(4,17,11,0)); }
+.menu-open .site-header.is-scrolled { background: none; }
+@media (min-width: 1181px) and (max-width: 1440px) {
+  .nav a { padding: 8px 11px; letter-spacing: .16em; }
+  .sound__label { display: none; }
+  .sound { padding: 11px 12px; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .menu-btn { display: inline-flex; }
+  .nav {
+    position: fixed; inset: 0; transform: none; z-index: -1;
+    background: rgba(4,17,11,.97); display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s;
+  }
+  .nav ul { flex-direction: column; align-items: center; gap: 6px; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .nav a { font: 200 clamp(1.6rem, 4vw, 2.6rem) var(--f-display); letter-spacing: 0; color: var(--ink); padding: 8px 18px; }
+  .menu-open .nav { opacity: 1; visibility: visible; }
+  .menu-open { overflow: hidden; }
+  .sound__label { display: none; }
+  .sound { padding: 11px 12px; }
+}

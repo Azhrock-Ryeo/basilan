@@ -255,7 +255,7 @@ const seed = D => ({
     {id: 3, t: 'info', ttl: 'Medical certificate request is being processed', body: 'The Provincial Health Office has started processing your request.', ref: 'MED-2026-772031', at: D(1, 9), read: true, ch: ['In-app', 'Email']},
     {id: 4, t: 'doc', ttl: 'Barangay Clearance expires soon', body: 'Renew it before Jan 15, 2027 to keep using it in applications.', at: D(2, 8), read: true, ch: ['In-app']}
   ],
-  settings: {banner: 'Sample notice: Basilan e-Services will be unavailable on Monday, Dec 28, 2026, 8:00–10:00 PM.', bannerOn: true},
+  settings: {banner: 'Sample notice: Basilan e-Services will be unavailable on Monday, Dec 28, 2026, 8:00–10:00 PM.', bannerOn: false},
   audit: [[D(0, 9), 'super.admin', 'Published the maintenance notice for Dec 28'], [D(1, 15), 'nadia.ismael', 'Approved QRY-2026-118204 for billing'], [D(2, 11), 'nadia.ismael', 'Asked to fix ASM-2026-044917'], [D(3, 16), 'dept.treasurer', 'Updated the time limit for quarry permits'], [D(4, 10), 'super.admin', 'Opened Social Pension applications']],
   users: [['Amina Salih', 'amina.salih@example.com', 'Citizen', 'Active'], ['Rahim Sali', 'rahim.sali@example.com', 'Citizen', 'Active'], ['Nur Hassan', 'nur.hassan@example.com', 'Citizen', 'Locked'], [EVALUATOR, 'evaluator03@example.com', 'Evaluator', 'Active'], ['PTO Cashier 01', 'cashier01@example.com', 'Cashier', 'Active']],
   dept: {name: 'Provincial Treasurer', fields: [], fees: [], sla: [['Checking', 3]], evals: []},

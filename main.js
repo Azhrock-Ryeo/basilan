@@ -105,7 +105,7 @@
         else if (!e.shiftKey && (i === items.length - 1 || i < 0)) { e.preventDefault(); items[0].focus(); }
       }
     });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) closeMenu(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1180) closeMenu(); });
   }
 
   /* ---------- Hero: the weave (concept 03) ---------- */
